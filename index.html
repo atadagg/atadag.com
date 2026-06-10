@@ -211,8 +211,9 @@ FIDELIO Security Systems... <span class="success-message">ENABLED</span>
 Loading Boot Options...</div>
 
             <div class="boot-options">
-                <div class="boot-option" data-option="portfolio">1. Boot ATADAG OS</div>
-                <div class="boot-option" data-option="cv">2. Boot CV BIOS Setup</div>
+                <div class="boot-option" data-option="cv-pdf">1. See latest CV</div>
+                <div class="boot-option" data-option="portfolio">2. Boot ATADAG OS</div>
+                <div class="boot-option" data-option="cv">3. BIOS Setup</div>
 
             </div>
 
@@ -234,17 +235,20 @@ Loading Boot Options...</div>
         }
 
         async function handleBoot(selectedOption) {
+            if (selectedOption === 'cv-pdf') {
+                window.open('assets/Ata_Tan_DAGIDIR_CV.pdf', '_blank');
+                return;
+            }
+
             bootTransition.classList.add('active');
-            
+
             if (selectedOption === 'portfolio') {
-                // Portfolio OS boot sequence
-                await new Promise(resolve => setTimeout(resolve, 1000)); // Initial black screen
+                await new Promise(resolve => setTimeout(resolve, 1000));
                 bootTransition.classList.add('show-logo');
                 bootTransition.querySelector('.loading-bar').classList.add('active');
-                await new Promise(resolve => setTimeout(resolve, 4000)); // Show logo and loading bar longer
+                await new Promise(resolve => setTimeout(resolve, 4000));
                 window.location.href = 'portfolio.html';
             } else {
-                // CV BIOS boot sequence - just black screen
                 await new Promise(resolve => setTimeout(resolve, 1000));
                 window.location.href = 'cv.html';
             }
