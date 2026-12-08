@@ -1,296 +1,225 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ATADAG SYSTEM BOOT</title>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --background: #000000;
-            --text-primary: #ffffff;
-            --text-secondary: #ffff00;
-            --text-success: #00ff00;
-            --text-error: #ff0000;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ata tan dağıdır</title>
+<meta name="description" content="ata tan dağıdır. building yurt: vms for ai agents. istanbul.">
+<link rel="icon" href="assets/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#000; --fg:#fff; --dim:#8a8a8a; --hi:#ffff00; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; }
+  body {
+    overflow:hidden;
+    background:var(--bg); color:var(--fg);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:clamp(12px, min(1.15vw, 2.1vh), 17px);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a { color:inherit; text-decoration:none; border-bottom:1px solid var(--dim); }
+  a:hover { color:var(--hi); border-color:var(--hi); }
+  .dim { color:var(--dim); }
+  .hi { color:var(--hi); }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  /* boot */
+  #boot { position:fixed; inset:0; padding:2rem; white-space:pre-line; z-index:2; background:var(--bg); }
+  #boot.gone { display:none; }
+  .cursor { display:inline-block; width:.6em; height:1em; background:var(--fg); vertical-align:middle; animation:blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity:0; } }
 
-        body {
-            font-family: 'IBM Plex Mono', monospace;
-            background-color: var(--background);
-            color: var(--text-primary);
-            line-height: 1.6;
-            height: 100vh;
-            overflow: hidden;
-        }
+  /* frame */
+  .frame {
+    height:100%; padding:1.6em 2.2em;
+    display:grid; grid-template-rows:auto auto 1fr auto; grid-template-columns:minmax(0,1fr); gap:1.2em;
+  }
+  .bar { display:flex; justify-content:space-between; gap:2em; text-transform:uppercase; font-size:.8em; letter-spacing:.08em; color:var(--dim); border-bottom:1px solid var(--fg); padding-bottom:.6em; }
+  .bar.bottom { border-bottom:0; border-top:1px solid var(--fg); padding:.6em 0 0; }
+  .keys { display:flex; gap:1.8em; flex-wrap:wrap; }
+  .keys b { color:var(--fg); font-weight:400; }
 
-        .boot-screen {
-            padding: 2rem;
-            height: 100vh;
-            overflow: hidden;
-        }
+  .who { display:flex; justify-content:space-between; align-items:end; gap:2em; }
+  h1 { font-size:2.2em; font-weight:600; line-height:1.1; letter-spacing:-.01em; }
+  .who p { color:var(--dim); margin-top:.3em; }
+  .status { text-align:right; color:var(--dim); white-space:nowrap; }
 
-        .boot-content {
-            opacity: 0;
-            animation: fadeIn 1s ease-in forwards;
-            animation-delay: 0.5s;
-        }
+  /* panels */
+  .grid {
+    display:grid; min-height:0;
+    grid-template-columns:2.2fr 1fr;
+    grid-template-rows:auto auto; align-content:center;
+    gap:1.2em;
+  }
+  fieldset {
+    border:1px solid var(--fg); padding:.6em 1.2em 1em; min-height:0; min-width:0; overflow:hidden;
+    transition:border-color .15s;
+  }
+  fieldset:hover { border-color:var(--hi); }
+  fieldset:hover legend { color:var(--hi); }
+  legend { padding:0 .5em; margin-left:-.5em; text-transform:uppercase; font-size:.8em; letter-spacing:.08em; }
+  .row { display:grid; grid-template-columns:6.5em 1fr; gap:1em; margin-bottom:.35em; }
+  .row .k { color:var(--dim); }
+  .stat { display:flex; justify-content:space-between; border-bottom:1px dotted #444; padding:.15em 0; }
+  .stat span:last-child { color:var(--hi); }
+  p + p, p + .stat, .row + p { margin-top:.6em; }
 
-        .post-message {
-            margin-bottom: 1rem;
-            white-space: pre-line;
-        }
+  .quests { grid-row:span 2; }
+  .quests { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(4, auto); grid-auto-flow:column; column-gap:3em; row-gap:1.4em; padding-top:1em; padding-bottom:1.4em; }
+  .q a { font-size:1.15em; }
+  .graph { display:grid; grid-template-rows:repeat(7, 1fr); grid-auto-flow:column; grid-auto-columns:1fr; gap:2px; margin:.6em 0 1em; }
+  .graph i { aspect-ratio:1; background:#1c1c1c; }
+  .graph i.l1 { background:#4d4d00; } .graph i.l2 { background:#808000; } .graph i.l3 { background:#b3b300; } .graph i.l4 { background:var(--hi); }
+  .post { display:grid; grid-template-columns:6.5em 1fr; gap:1em; margin-bottom:.7em; }
+  .post .k { color:var(--dim); }
+  .post a { border:0; }
+  .post a:hover { color:var(--hi); }
+  .all { margin-top:1em; }
+  .q a, .q b { font-weight:600; }
+  .q span { display:block; color:var(--dim); }
+  .yurt { grid-row:span 2; display:flex; flex-direction:column; }
+  .yurt legend { float:none; }
+  .term { margin-top:auto; border-top:1px solid #333; padding-top:.8em; white-space:pre; overflow:hidden; color:var(--dim); }
+  .term .p { color:var(--fg); }
 
-        .memory-check {
-            color: var(--text-success);
-        }
-
-        .boot-options {
-            margin-top: 2rem;
-            border: 1px solid var(--text-primary);
-            padding: 1rem;
-        }
-
-        .boot-option {
-            padding: 0.5rem;
-            cursor: pointer;
-            transition: color 0.3s ease;
-        }
-
-        .boot-option:hover,
-        .boot-option.selected {
-            color: var(--text-secondary);
-        }
-
-        .boot-option::before {
-            content: "";
-            display: inline-block;
-            width: 1rem;
-        }
-
-        .boot-option.selected::before {
-            content: "►";
-        }
-
-        .boot-instructions {
-            margin-top: 2rem;
-            color: var(--text-secondary);
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-
-        .cursor {
-            display: inline-block;
-            width: 0.6em;
-            height: 1em;
-            background-color: var(--text-primary);
-            animation: blink 1s infinite;
-            margin-left: 0.2em;
-            vertical-align: middle;
-        }
-
-        .error-message {
-            color: var(--text-error);
-        }
-
-        .success-message {
-            color: var(--text-success);
-        }
-
-        .boot-transition {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: #232323;
-            z-index: 1000;
-            display: none;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-            gap: 2rem;
-        }
-
-        .boot-transition.active {
-            display: flex;
-        }
-
-        .boot-transition img {
-            max-width: 200px;
-            opacity: 0;
-            transition: opacity 0.5s ease;
-        }
-
-        .boot-transition.show-logo img {
-            opacity: 1;
-        }
-
-        .loading-bar {
-            width: 300px;
-            height: 4px;
-            background: rgba(255, 255, 255, 0.1);
-            position: relative;
-            display: none;
-            overflow: hidden;
-            border-radius: 2px;
-        }
-
-        .loading-bar::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -50%;
-            height: 100%;
-            width: 50%;
-            background: linear-gradient(90deg, 
-                transparent,
-                rgba(255, 255, 255, 0.3),
-                #2563eb,
-                rgba(255, 255, 255, 0.3),
-                transparent
-            );
-            animation: loading 1.5s ease infinite;
-        }
-
-        @keyframes loading {
-            0% {
-                left: -50%;
-            }
-            100% {
-                left: 100%;
-            }
-        }
-
-        .loading-bar.active {
-            display: block;
-        }
-
-        @keyframes fadeOut {
-            from { opacity: 1; }
-            to { opacity: 0; }
-        }
-    </style>
+  @media (max-width:820px), (max-height:520px) {
+    body { overflow:auto; font-size:13px; }
+    .frame { height:auto; padding:1.2em; }
+    .who { flex-direction:column; align-items:start; }
+    .status { text-align:left; }
+    .grid { grid-template-columns:1fr; grid-template-rows:none; }
+    .quests { grid-row:auto; grid-template-columns:1fr; grid-template-rows:none; grid-auto-flow:row; }
+    .term { white-space:pre-wrap; margin-top:1em; }
+    .bar span:last-child { white-space:nowrap; }
+    .bar .opt { display:none; }
+  }
+</style>
 </head>
 <body>
-    <div class="boot-transition">
-        <img src="assets/logo.png" alt="ATADAG Logo">
-        <div class="loading-bar"></div>
+
+<div id="boot"></div>
+
+<div class="frame">
+  <div class="bar"><span>ATADAG BIOS v2.0 · Copyright (C) 2003</span><span>MEMORY 640K OK</span></div>
+
+  <div class="who">
+    <div>
+      <h1>ata tan dağıdır</h1>
+      <p>infrastructure engineer. istanbul.</p>
     </div>
-    <div class="boot-screen">
-        <div class="boot-content">
-            <div class="post-message">
-ATADAG TECHNOLOGIES, INC.
-=========================
-BIOS Date: 01/24/24 Ver: 1.0.0
-CPU: BRAIN 4.2 GHz
-Memory Testing... <span class="memory-check">640K OK</span>
-
-Award BootBlock BIOS v1.0
-Copyright (C) 2003, ATADAG Tech.
-
-Detecting Primary Master... <span class="success-message">PORTFOLIO DRIVE</span>
-Detecting Primary Slave...  <span class="success-message">CV SYSTEM</span>
-Detecting Talent Metrics... <span class="success-message"></span>EXCEPTIONAL</span>
-
-FIDELIO Security Systems... <span class="success-message">ENABLED</span>
-
-Loading Boot Options...</div>
-
-            <div class="boot-options">
-                <div class="boot-option" data-option="cv-pdf">1. See latest CV</div>
-                <div class="boot-option" data-option="portfolio">2. Boot ATADAG OS</div>
-                <div class="boot-option" data-option="cv">3. BIOS Setup</div>
-
-            </div>
-
-            <div class="boot-instructions">
-                Use [↑][↓] to select, [Enter] to boot system
-            </div>
-        </div>
+    <div class="status">
+      <div>istanbul <span id="clock" class="hi">--:--</span></div>
     </div>
+  </div>
 
-    <script>
-        let currentOption = 0;
-        const options = document.querySelectorAll('.boot-option');
-        const bootTransition = document.querySelector('.boot-transition');
+  <div class="grid">
+    <fieldset class="quests">
+      <legend>processes</legend>
+      <div class="q"><a href="https://getyurt.dev" target="_blank">yurt</a><span>persistent, isolated computers for ai agents. fork a running machine, memory and all, and keep going.</span></div>
+      <div class="q"><a href="https://kremlindecoded.tech" target="_blank">kremlin decoded</a><span>reads the pravda network so you don't have to. junction '26.</span></div>
+      <div class="q"><a href="https://github.com/atadagg/earthquake-assesment-pipeline" target="_blank">deprem pipeline</a><span>watches ekşi sözlük for earthquakes, then works out who needs what, and where.</span></div>
+      <div class="q"><a href="https://apps.apple.com/us/app/ting-learn-chinese-fast/id6829010296" target="_blank">ting 听</a><span>learn chinese from real youtube clips. started with an audience of one, now on the app store.</span></div>
+      <div class="q"><a href="https://cloudtax.vercel.app" target="_blank">cloudtax</a><span>what your agents' sandboxes actually cost.</span></div>
+      <div class="q"><a href="https://gangweekly.neocities.org" target="_blank">gangweekly</a><span>home of the gangweed foundation. issue 04: "home".</span></div>
+      <div class="q"><a href="https://hagia-sophia-tickets.vercel.app" target="_blank">hagia sophia tickets</a><span>a ticket shop for a 1,500 year old building.</span></div>
+    </fieldset>
 
-        function updateSelection() {
-            options.forEach((option, index) => {
-                option.classList.toggle('selected', index === currentOption);
-            });
-        }
+    <fieldset class="lately">
+      <legend>activity</legend>
+      <div id="graph" class="graph"></div>
+      <div class="stat"><span>contributions, last year</span><span id="a-total">…</span></div>
+      <div class="stat"><span>active days</span><span id="a-days">…</span></div>
+      <div class="stat"><span>last active</span><span id="a-last">…</span></div>
+      <div class="stat"><span>last push</span><span id="a-push">…</span></div>
+    </fieldset>
 
-        async function handleBoot(selectedOption) {
-            if (selectedOption === 'cv-pdf') {
-                window.open('assets/Ata_Tan_DAGIDIR_CV.pdf', '_blank');
-                return;
-            }
+    <fieldset>
+      <legend>say hi</legend>
+      <p><a href="mailto:atadagidir@gmail.com">atadagidir@gmail.com</a></p>
+      <p><a href="https://github.com/atadagg" target="_blank">github</a> · <a href="https://x.com/atadawg" target="_blank">x</a> · <a href="https://linkedin.com/in/ata-dagidir" target="_blank">linkedin</a> · <a href="assets/Ata_Tan_DAGIDIR_CV.pdf" target="_blank" class="dim">cv.pdf</a></p>
+    </fieldset>
+  </div>
 
-            bootTransition.classList.add('active');
+  <div class="bar bottom">
+    <span class="keys">
+      <span><b>C</b> cv</span><span><b>G</b> github</span><span><b>M</b> mail</span><span><b>O</b> <a href="old.html">old site</a></span>
+    </span>
+    <span class="opt"></span>
+  </div>
+</div>
 
-            if (selectedOption === 'portfolio') {
-                await new Promise(resolve => setTimeout(resolve, 1000));
-                bootTransition.classList.add('show-logo');
-                bootTransition.querySelector('.loading-bar').classList.add('active');
-                await new Promise(resolve => setTimeout(resolve, 4000));
-                window.location.href = 'portfolio.html';
-            } else {
-                await new Promise(resolve => setTimeout(resolve, 1000));
-                window.location.href = 'cv.html';
-            }
-        }
+<script>
+  // hotkeys
+  const keys = {
+    c: 'assets/Ata_Tan_DAGIDIR_CV.pdf',
+    g: 'https://github.com/atadagg',
+    m: 'mailto:atadagidir@gmail.com',
+    o: 'old.html'
+  };
+  addEventListener('keydown', e => {
+    if (!boot.classList.contains('gone') || e.metaKey || e.ctrlKey || e.altKey) return;
+    const url = keys[e.key.toLowerCase()];
+    if (!url) return;
+    if (url.startsWith('http') || url.endsWith('.pdf')) window.open(url, '_blank');
+    else location.href = url;
+  });
 
-        document.addEventListener('keydown', (e) => {
-            switch(e.key) {
-                case 'ArrowUp':
-                    currentOption = (currentOption - 1 + options.length) % options.length;
-                    updateSelection();
-                    break;
-                case 'ArrowDown':
-                    currentOption = (currentOption + 1) % options.length;
-                    updateSelection();
-                    break;
-                case 'Enter':
-                    const selectedOption = options[currentOption].getAttribute('data-option');
-                    handleBoot(selectedOption);
-                    break;
-            }
-        });
+  // live activity from github
+  const $ = id => document.getElementById(id);
+  const ago = d => {
+    const days = Math.floor((Date.now() - new Date(d)) / 864e5);
+    return days <= 0 ? 'today' : days === 1 ? 'yesterday' : days + ' days ago';
+  };
+  fetch('https://github-contributions-api.jogruber.de/v4/atadagg?y=last')
+    .then(r => r.json())
+    .then(d => {
+      const c = d.contributions;
+      const pad = new Date(c[0].date).getDay(); // align first column to sunday
+      $('graph').innerHTML = '<i style="visibility:hidden"></i>'.repeat(pad) +
+        c.map(x => `<i class="l${x.level}" title="${x.date}: ${x.count}"></i>`).join('');
+      $('a-total').textContent = d.total.lastYear;
+      $('a-days').textContent = c.filter(x => x.count).length;
+      const last = [...c].reverse().find(x => x.count);
+      $('a-last').textContent = last ? ago(last.date + 'T12:00:00') : '-';
+    })
+    .catch(() => { $('a-total').textContent = $('a-days').textContent = $('a-last').textContent = 'offline'; });
+  fetch('https://api.github.com/users/atadagg/events/public?per_page=30')
+    .then(r => r.json())
+    .then(e => {
+      const p = e.find(x => x.type === 'PushEvent');
+      $('a-push').textContent = p ? p.repo.name.split('/')[1] + ' · ' + ago(p.created_at) : '-';
+    })
+    .catch(() => { $('a-push').textContent = 'offline'; });
 
-        // Simulate typing effect for POST messages
-        function typeWriter(element, text, index = 0) {
-            if (index < text.length) {
-                element.innerHTML = text.substring(0, index + 1) + '<span class="cursor"></span>';
-                setTimeout(() => typeWriter(element, text, index + 1), 20);
-            }
-        }
+  // istanbul clock
+  const clock = document.getElementById('clock');
+  const fmt = new Intl.DateTimeFormat('en-GB', { timeZone:'Europe/Istanbul', hour:'2-digit', minute:'2-digit' });
+  const tickClock = () => clock.textContent = fmt.format(new Date());
+  tickClock(); setInterval(tickClock, 10000);
 
-        // Initialize
-        updateSelection();
-        const postMessage = document.querySelector('.post-message');
-        typeWriter(postMessage, postMessage.textContent);
-
-        // Handle click events
-        options.forEach(option => {
-            option.addEventListener('click', () => {
-                const selectedOption = option.getAttribute('data-option');
-                handleBoot(selectedOption);
-            });
-        });
-    </script>
+  // boot: once per session, fast, skippable
+  const boot = document.getElementById('boot');
+  const lines = [
+    'ATADAG TECHNOLOGIES, INC.',
+    'Memory Testing... <span class="hi">640K OK</span>',
+    'Booting.'
+  ];
+  function done() { boot.classList.add('gone'); sessionStorage.setItem('booted', 1); }
+  if (sessionStorage.getItem('booted') || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    done();
+  } else {
+    let i = 0;
+    const tick = () => {
+      if (boot.classList.contains('gone')) return;
+      if (i < lines.length) {
+        boot.innerHTML = lines.slice(0, ++i).join('\n') + '<span class="cursor"></span>';
+        setTimeout(tick, 160);
+      } else setTimeout(done, 250);
+    };
+    tick();
+    ['keydown', 'click', 'touchstart'].forEach(ev => addEventListener(ev, done, { once: true }));
+  }
+</script>
 </body>
 </html>

@@ -201,7 +201,7 @@ document.addEventListener('keydown', (e) => {
         case 'Escape':
             e.preventDefault();
             // Return to boot menu (index.html)
-            window.location.href = 'index.html';
+            window.location.href = 'old.html';
             break;
         case 'F5':
             e.preventDefault();
