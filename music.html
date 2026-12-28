@@ -96,14 +96,14 @@
 <audio id="audio" preload="metadata"></audio>
 
 <script>
-  // to add a track: put the file in music/ and add a line here, newest first.
+  // to add a track: put the file in music/ and add a line at the end, oldest first.
   //   { title: 'song name', file: 'song-name.mp3', note: '2026 · made at 3am' },
   // note is optional.
   const tracks = [
-    { title: 'awaken', file: 'awaken.mp3' },
-    { title: 'out the window', file: 'out-the-window.mp3' },
-    { title: 'turntable', file: 'turntable.mp3' },
     { title: 'summer nights at house', file: 'summer-nights-at-house.mp3' },
+    { title: 'turntable', file: 'turntable.mp3' },
+    { title: 'out the window', file: 'out-the-window.mp3' },
+    { title: 'awaken', file: 'awaken.mp3' },
   ];
 
   const $ = id => document.getElementById(id);
