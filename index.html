@@ -94,6 +94,14 @@
     .bar span:last-child { white-space:nowrap; }
     .bar .opt { display:none; }
   }
+
+  /* touch: no keyboard, so the hotkey bar becomes a tappable nav pinned to the bottom */
+  @media (hover:none) and (pointer:coarse) {
+    .bar.bottom { position:sticky; bottom:0; background:var(--bg); padding:0 0 env(safe-area-inset-bottom); font-size:1em; letter-spacing:0; }
+    .keys { flex:1; justify-content:space-between; gap:0; }
+    .keys b { display:none; }
+    .keys a { display:block; min-width:3.4em; padding:.9em .5em; text-align:center; border:0; color:var(--fg); }
+  }
 </style>
 </head>
 <body>
@@ -144,7 +152,7 @@
 
   <div class="bar bottom">
     <span class="keys">
-      <span><b>C</b> cv</span><span><b>G</b> github</span><span><b>M</b> mail</span><span><b>L</b> <a href="music.html">listen</a></span><span><b>O</b> <a href="old.html">old site</a></span>
+      <span><b>C</b> <a href="assets/Ata_Tan_DAGIDIR_CV.pdf" target="_blank">cv</a></span><span><b>G</b> <a href="https://github.com/atadagg" target="_blank">github</a></span><span><b>M</b> <a href="mailto:atadagidir@gmail.com">mail</a></span><span><b>L</b> <a href="music.html">listen</a></span><span><b>O</b> <a href="old.html">old site</a></span>
     </span>
     <span class="opt"></span>
   </div>

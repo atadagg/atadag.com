@@ -183,6 +183,39 @@
             from { opacity: 1; }
             to { opacity: 0; }
         }
+
+        .touch-hint {
+            display: none;
+        }
+
+        @media (max-width: 768px), (max-height: 760px) {
+            body, .boot-screen {
+                height: auto;
+                min-height: 100vh;
+                overflow: visible;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .boot-screen {
+                padding: 1.2rem;
+                font-size: 13px;
+            }
+        }
+
+        @media (hover: none) and (pointer: coarse) {
+            .key-hint {
+                display: none;
+            }
+
+            .touch-hint {
+                display: inline;
+            }
+
+            .boot-option {
+                padding: 0.8rem 0.5rem;
+            }
+        }
     </style>
 </head>
 <body>
@@ -218,7 +251,7 @@ Loading Boot Options...</div>
             </div>
 
             <div class="boot-instructions">
-                Use [↑][↓] to select, [Enter] to boot system
+                <span class="key-hint">Use [↑][↓] to select, [Enter] to boot system</span><span class="touch-hint">Tap an option to boot system</span>
             </div>
         </div>
     </div>

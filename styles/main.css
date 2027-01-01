@@ -201,8 +201,24 @@ body {
     justify-content: center;
 }
 
-.key-commands span {
+.key-commands span,
+.key-commands a {
     color: var(--text-secondary);
+}
+
+.key-commands a {
+    text-decoration: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .key-hint {
+        display: none;
+    }
+
+    .key-commands a {
+        padding: 10px 0;
+        text-decoration: underline;
+    }
 }
 
 /* Project styles */
@@ -287,6 +303,15 @@ body {
 @media (max-width: 768px) {
     .menu-container {
         flex-direction: column;
+        min-width: 0;
+    }
+
+    .info-row {
+        grid-template-columns: 110px minmax(0, 1fr);
+    }
+
+    .content-section {
+        overflow-wrap: anywhere;
     }
 
     .menu-section,
